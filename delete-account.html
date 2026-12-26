@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your account | SanoTino</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fc;color:#242139;font:16px/1.6 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:26px 16px 44px}header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:800;font-size:21px;margin:0 5px 22px}header span{display:grid;place-items:center;color:white;background:#5835df;width:42px;height:42px;border-radius:13px;box-shadow:inset 0 -5px #ff994f}header small{font-size:13px;color:#655e77;font-weight:500}section{padding:clamp(18px,4vw,32px);margin-bottom:16px;border-radius:22px;background:white;border:1px solid #e7e4f2}section:first-of-type{background:#482bc4;color:white;border:0}h1,h2{line-height:1.17;letter-spacing:-.035em;margin:0 0 14px}h1{font-size:clamp(29px,6vw,42px)}h2{font-size:23px}p{margin:10px 0}a{color:#4923bc;text-underline-offset:3px;overflow-wrap:anywhere}section:first-of-type a{color:white}#request{display:inline-block;border-radius:14px;padding:13px 20px;background:#ffab67;color:#261731;font-weight:750;text-decoration:none;margin:9px 0}#request[hidden]{display:none}small,footer{font-size:14px}ol{padding-left:23px;margin-bottom:0}li{padding-left:5px;margin:9px 0}li::marker{font-weight:bold;color:#5733cc}footer{justify-content:center;padding-top:10px}code{background:#f0ebff;padding:3px 6px;border-radius:5px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+</style></head><body><main>
+<header><span aria-hidden="true">S</span>SanoTino <small>Photo &amp; PDF Tools</small></header>
+<section><h1>Delete your SanoTino account</h1>
+<p>You can request permanent deletion of your email or Google sign-in account even if you no longer have the app. Export any files you want to keep first.</p>
+<a id="request" hidden>Request deletion by email ↗</a>
+<p>From the email address linked to your account, send a message to <span id="contact"><a href="privacy.html">the support address under “Deletion and contact” in our privacy policy</a></span> with the subject <strong>SanoTino account deletion</strong>.</p>
+<p>Write “Please delete my SanoTino account and associated data.” Review the email and press <strong>Send</strong>. Opening this page or an email draft does not delete anything.</p>
+<small>We may ask you to confirm account ownership. Never email a password, verification code or personal document.</small></section>
+<section><h2>Delete directly in the app</h2>
+<ol><li>Sign in to the account you want to remove.</li><li>Open <strong>Settings → Manage account → Delete account</strong>.</li><li>Type <code>DELETE</code> in capital letters. Enter your password in the app if prompted.</li><li>Tap <strong>Permanently delete</strong>, complete any identity check and wait for confirmation.</li></ol></section>
+<section><h2>What happens to your data?</h2>
+<p><strong>Online account.</strong> Deletion removes your SanoTino Firebase sign-in record and associated account profile. Your Google account stays active. An email request requires review before deletion.</p>
+<p><strong>On this phone.</strong> In-app deletion also attempts to remove the account’s My Files library and local profile photo. Check for any cleanup warning. An email request cannot erase files stored on your phone.</p>
+<p><strong>Other copies.</strong> Downloads, shared copies and data on other devices remain until removed separately. Guest and local-only profiles have no Firebase account to delete. To remove all local app data, back up every profile first, then clear SanoTino storage in Android settings. This affects every profile on that device.</p>
+<p><strong>Retention.</strong> Google may retain security or service records for fraud prevention or legal obligations under its <a href="https://policies.google.com/technologies/retention">retention policy</a>.</p></section>
+<footer>Bigyan Mishra · SanoTino <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a></footer>
+</main><script>
+(async()=>{
+try{
+ const response=await fetch('./privacy.html',{mode:'same-origin',cache:'no-store'});
+ if(!response.ok)return;
+ const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+ const link=doc.querySelector('a[href^="mailto:" i]');
+ if(!link)return;
+ const address=link.getAttribute('href').slice(7).split('?')[0].trim();
+ if(!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(address))return;
+ const button=document.getElementById('request');
+ button.href='mailto:'+address+'?subject='+encodeURIComponent('SanoTino account deletion')+'&body='+encodeURIComponent('Please delete my SanoTino account and associated data.');
+ document.getElementById('contact').textContent=address;
+ document.getElementById('contact').style.overflowWrap='anywhere';
+ button.hidden=false;
+}catch{ /* The written instructions and privacy link work without JavaScript. */ }
+})();
+</script></body></html>
